@@ -3,10 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#C0622E">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
 <title>Dyafa - ضيافة</title>
 <style>
 :root{
@@ -646,8 +642,14 @@ input[type=range]{accent-color:#C75B2A}
 .adp16{background:#fff;color:#1f5a3f;border:none;border-radius:14px;padding:5px 10px;font-weight:800;font-size:11px;margin:0 6px}
 .adc16{background:#e8f3ec;border:1px solid #bcd9c6;color:#1f5a3f}
 #dw15 .adm16{background:#e8f3ec;font-weight:800}
+.cp16{background:#fff;border:1px solid #d9c9b5;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:700;color:#C0622E;margin:0 6px}
+.pr16{padding:6px 0;border-bottom:1px solid #f0e6d8}.pr16:last-of-type{border-bottom:none}
 
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#C0622E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
 <div class="appbar">
@@ -1438,7 +1440,7 @@ var COMM_PCT=5;
    EDIT THESE VALUES. Nothing is invented: while a value is empty the app shows "not set yet".
    Hosts see these in the dashboard under "Monthly invoices". */
 var PAY_INFO={
- bank:{bankName:'',holder:'',rib:''},
+ bank:{bankName:'Attijariwafa bank',holder:'M MARHNINE MOHAMED',rib:'007731000434270030027345',swift:'BCMAMAMC'},
  cashplus:{name:'',phone:''}
 };
 /* Days a host has to pay an invoice before the listing is hidden (the server rule uses 7 days too). */
@@ -3667,6 +3669,7 @@ window.delSample13=function(){
  if(!A)return;
  api('DELETE','/rest/v1/listings?host_id=eq.'+uid()+'&amenities=cs.%7Bsample%7D',null,'return=representation',function(e,d){if(e){toast(errTxt(e));return}toast(z('deleted')+' '+((d&&d.length)||0));loadListings(function(){saf()})})
 };
+window.refresh13=function(cb){if(!A||!A.refresh_token){cb();return}xhr('POST','/auth/v1/token?grant_type=refresh_token',JSON.stringify({refresh_token:A.refresh_token}),{apikey:KEY,'Content-Type':'application/json'},function(e,d){if(!e&&d&&d.access_token){A=d;saveA();rtToken()}cb()})};
 window.RB13=function(){return RB};window.CV13=function(){return CV};window.loadRB13=loadRB;window.loadConvs13=loadConvs;window.A13=function(){return A};window.api13=api;window.uid13=uid;window.upPhoto13=upPhoto;window.dataToBlob13=dataToBlob;window.loadListings13=loadListings;
 /* ---------- wiring ---------- */
 window.V7.acct13=vAcct13;window.V7.rq13=vReq13;window.V7.mh13=vMyH13;window.V7.inb13=vInbox13;window.V7.chat13=vChat13;window.V7.av13=vAv13;
@@ -4222,6 +4225,8 @@ var D={
  noSrv:C('نظام الفواتير ما مفعلش بعد فالسيرفر.','Le système de factures n\u2019est pas encore activé sur le serveur.','The invoice system is not enabled on the server yet.'),
  admMark:C('هاد الحساب هو أدمن ضيافة','Ce compte est administrateur Dyafa','This account is a Dyafa admin'),
  admNo:C('فحص السيرفر: هاد الحساب ماشي أدمن','Contrôle serveur : ce compte n\u2019est pas admin','Server check: this account is not an admin'),admErr:C('فحص السيرفر فشل','Le contrôle serveur a échoué','Server check failed'),admWait:C('كنتأكدو من الحساب...','Vérification du compte...','Checking account...'),
+ copy:C('نسخ','Copier','Copy'),copied:C('تنسخ','Copié','Copied'),
+ admRetry:C('كنعاودو المحاولة','Nouvel essai','Retrying'),admNet:C('السيرفر كيتوصل','Serveur joignable','Server reachable'),yes:C('نعم','oui','yes'),no:C('لا','non','no'),
  admT:C('إدارة ضيافة','Administration Dyafa','Dyafa admin'),
  admSub:C('الفواتير ديال العائلات','Factures des familles','Host invoices'),
  admNone:C('ما كاين حتى فاتورة.','Aucune facture.','No invoices.'),
@@ -4236,6 +4241,9 @@ var D={
 };
 function z(k){var a=D[k];return a[S.lang==='ar'?0:S.lang==='fr'?1:2]}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+window.copy16=function(t){try{if(window.AndroidBridge&&AndroidBridge.copy){AndroidBridge.copy(t);toast(z('copied'));return}}catch(e){}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(z('copied'))},function(){fb(t)});return}}catch(e){}fb(t)};
+function fb(t){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();document.execCommand('copy');document.body.removeChild(a);toast(z('copied'))}catch(e){}}
 var INV={rows:null,state:'idle',admin:false,adminRows:null,adminState:'idle',askKey:null};
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()<9?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate()}
 function isOver(r){return r.status==='unpaid'&&String(r.due_at)<today()}
@@ -4251,16 +4259,44 @@ window.loadInv16=function(cb){
   api13('GET','/rest/v1/commission_invoices?select=*&host_id=eq.'+uid13()+'&order=month.desc',null,null,function(e2,d){
    if(e2){INV.state=noSrv(e2)?'unset':'err';INV.rows=[]}else{INV.state='ok';INV.rows=d||[]}
    if(cb)cb();rerender()})})};
-var admTry=0;
-function checkAdmin(cb,n){
+var admTry=0,admLast=0;
+function admCache(u){try{return localStorage.getItem('dyafa_adm')===u}catch(e){return false}}
+function admSet(u,on){try{if(on)localStorage.setItem('dyafa_adm',u);else if(localStorage.getItem('dyafa_adm')===u)localStorage.removeItem('dyafa_adm')}catch(e){}}
+function diagTxt(){
+ var id=String(uid13()||'').slice(0,8),s;
+ if(INV.adminChk==='err')s=z('admErr')+' ('+esc2(INV.adminErr)+')';
+ else if(INV.adminChk==='no')s=z('admNo')+' ('+esc2(INV.adminRaw)+')';
+ else if(INV.adminChk==='yes')s=z('admMark');
+ else s=(INV.adminErr?z('admRetry')+' ('+esc2(INV.adminErr)+')':z('admWait'));
+ if(INV.adminChk==='err'||INV.adminErr)s+=' \u00B7 '+z('admNet')+': '+(INV.ping==null?'?':(INV.ping?z('yes'):z('no')))+' \u00B7 online: '+(navigator.onLine===false?z('no'):z('yes'));
+ return s+' \u00B7 id '+esc2(id)+' \u00B7 <a href="#" onclick="window.checkAdmin16(null,0,1);return false">'+z('refresh')+'</a>'}
+function updDiag(){try{var q=document.getElementById('adc16');if(q&&q.className==='hint')q.innerHTML=diagTxt();var d=document.getElementById('dg16');if(d)d.innerHTML=diagTxt()}catch(e){}}
+function pingSrv(){api13('GET','/rest/v1/listings?select=id&limit=1',null,null,function(e){INV.ping=!e;updDiag()})}
+function checkAdmin(cb,n,force){
  n=n||0;
  if(!A()){if(cb)cb();return}
- var u=uid13();if(INV.adminUid&&INV.adminUid!==u){INV.admin=false;INV.adminChk=null}INV.adminUid=u;
- api13('POST','/rest/v1/rpc/is_admin',{},null,function(e,d){
-  if(e){if(n<3){setTimeout(function(){checkAdmin(cb,n+1)},1500*(n+1));return}INV.adminChk='err';INV.adminErr=(e.status||0)+' '+String(e.msg||'').slice(0,60);if(cb)cb();return}
-  var was=INV.admin;INV.admin=(d===true||d==='true'||(d&&d[0]===true));INV.adminChk=INV.admin?'yes':'no';INV.adminRaw=JSON.stringify(d);
-  if(cb)cb();if(was!==INV.admin){try{render()}catch(x){}}})}
+ var u=uid13();
+ if(INV.adminUid!==u){INV.admin=admCache(u);INV.adminChk=null;INV.adminErr=''}
+ INV.adminUid=u;
+ if(force){admTry=0}
+ admLast=Date.now();INV.adminChk=INV.adminChk==='yes'||INV.adminChk==='no'?INV.adminChk:null;
+ var done=false,tm=setTimeout(function(){fin({status:0,msg:"timeout"})},8000);
+ function fin(e,d){
+  if(done)return;done=true;clearTimeout(tm);
+  if(e){
+   INV.adminErr=(e.status||0)+' '+String(e.msg||'').slice(0,50);
+   var dl=[2000,5000,10000,20000];
+   if(n<dl.length){updDiag();var again=function(){checkAdmin(cb,n+1)};
+    if(n===1)pingSrv();
+    if((e.status===401||e.status===403)&&window.refresh13)window.refresh13(function(){setTimeout(again,400)});else setTimeout(again,dl[n]);
+    return}
+   INV.adminChk='err';pingSrv();updDiag();if(cb)cb();if(cur.view==='more'){try{render()}catch(x){}}return}
+  var was=INV.admin;INV.admin=(d===true||d==='true'||(d&&d[0]===true));INV.adminChk=INV.admin?'yes':'no';INV.adminRaw=JSON.stringify(d);INV.adminErr='';
+  admSet(u,INV.admin);
+  if(cb)cb();updDiag();if(was!==INV.admin||cur.view==='more'){try{render()}catch(x){}}}
+ api13('POST','/rest/v1/rpc/is_admin',{},null,function(e,d){fin(e,d)})}
 window.checkAdmin16=checkAdmin;
+try{window.addEventListener('online',function(){if(A()&&!INV.adminChk||INV.adminChk==='err')checkAdmin(null,0,1)});document.addEventListener('visibilitychange',function(){if(!document.hidden&&A()&&INV.adminChk==='err'&&Date.now()-admLast>10000)checkAdmin(null,0,1)})}catch(e){}
 /* ---- listing terms checkbox ---- */
 var _hf16=window.vHostForm;
 window.vHostForm=function(){
@@ -4286,19 +4322,23 @@ function invHtml(h){
   var o=isOver(r),st=r.status==='paid'?'stP':(o?'stO':'stU'),cl=r.status==='paid'?'ok':(o?'bad':'pend');
   s+='<div class="ir16"><div class="bk-row"><b>'+esc2(r.month)+' \u00B7 '+Number(r.amount)+' MAD</b><span class="status '+cl+'">'+z(st)+'</span></div>'+
    '<div class="hint" style="font-size:12px">'+r.bookings_count+' \u00B7 '+Number(r.gross)+' MAD \u00B7 '+z('due')+' '+esc2(r.due_at)+(r.status==='unpaid'&&!o?' ('+z('left').replace('%s',daysLeft(r))+')':'')+'</div>'+
-   '<div class="hint" style="font-size:12px">'+z('ref')+': <b class="rf16">'+esc2(r.ref)+'</b></div></div>'});
+   '<div class="hint" style="font-size:12px">'+z('ref')+': <b class="rf16" dir="ltr" style="unicode-bidi:isolate">'+esc2(r.ref)+'</b> <button type="button" class="cp16" onclick="copy16(\''+esc2(r.ref)+'\')">'+z('copy')+'</button></div></div>'});
  s+='</div>';
  var b=PAY_INFO.bank||{},c=PAY_INFO.cashplus||{};
- function ln(l,v){return '<div class="bk-row"><span>'+l+'</span><b>'+(v?esc2(v):'<span style="font-weight:400;color:#a29385">'+z('notSet')+'</span>')+'</b></div>'}
- s+='<div class="sec-title">'+z('howT')+'</div><div class="panel"><b>'+z('bank')+'</b>'+ln(z('bn'),b.bankName)+ln(z('ho'),b.holder)+ln(z('rib'),b.rib)+
-  '<div style="margin-top:10px"><b>'+z('cp')+'</b></div>'+ln(z('nm'),c.name)+ln(z('ph'),c.phone)+
-  '<div class="hint" style="font-size:12px;margin-top:8px">'+z('useRef')+'</div><div class="hint" style="font-size:12px">'+z('after')+'</div></div>';
+ function ln(l,v,cp){return '<div class="pr16"><div class="hint" style="font-size:12px">'+l+'</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b class="rf16" dir="ltr" style="unicode-bidi:isolate;text-align:left;font-size:13px;letter-spacing:0">'+esc2(v)+'</b>'+(cp?'<button type="button" class="cp16" onclick="copy16(\''+esc2(String(cp).replace(/\s/g,''))+'\')">'+z('copy')+'</button>':'')+'</div></div>'}
+ function grp(r){r=String(r).replace(/\s/g,'');return r.length===24?r.slice(0,3)+' '+r.slice(3,6)+' '+r.slice(6,22)+' '+r.slice(22):r}
+ var hasBank=b.rib||b.holder,hasCp=c.name||c.phone;
+ s+='<div class="sec-title">'+z('howT')+'</div><div class="panel">';
+ if(hasBank){s+='<b>'+z('bank')+'</b>'+(b.bankName?ln(z('bn'),b.bankName):'')+(b.holder?ln(z('ho'),b.holder,b.holder):'')+(b.rib?ln(z('rib'),grp(b.rib),b.rib):'')+(b.swift?ln('SWIFT',b.swift,b.swift):'')}
+ if(hasCp){s+='<div style="margin-top:10px"><b>'+z('cp')+'</b></div>'+(c.name?ln(z('nm'),c.name,c.name):'')+(c.phone?ln(z('ph'),c.phone,c.phone):'')}
+ if(!hasBank&&!hasCp)s+='<div class="hint">'+z('notSet')+'</div>';
+ s+='<div class="hint" style="font-size:12px;margin-top:8px">'+z('useRef')+'</div><div class="hint" style="font-size:12px">'+z('after')+'</div></div>';
  return s}
 var _vd17=window.vDash,asked16=0;
 window.vDash=function(){
  var out=_vd17(),h=getHost(cur.dashHost);
  if(!h||!(h.mine||(h.remote&&A())))return out;
- if(INV.state==='idle'&&!asked16){asked16=1;INV.state='load';window.loadInv16(function(){})}
+ if((INV.state==='idle'||INV.state==='err')&&Date.now()-asked16>10000){asked16=Date.now();INV.state='load';window.loadInv16(function(){})}
  var wr=h.susp?'<div class="notice iw16">'+z('warnO')+'</div>':'';
  return wr+out+invHtml(h)};
 /* ---- admin screen ---- */
@@ -4306,7 +4346,7 @@ function offenders(){var m={};(INV.adminRows||[]).forEach(function(r){var late=i
 function vAdm(){
  var h='<button class="back" onclick="goBack()">\u2190</button><h2 style="margin:6px 2px 4px">'+z('admT')+'</h2><div class="hint" style="margin:0 2px 8px">'+z('admSub')+'</div>'+
   '<button class="btn ghost sm" onclick="admLoad16()">'+z('refresh')+'</button><div class="notice" style="margin-top:8px">'+z('admNote')+'</div>';
- if(!INV.admin)return h+'<div class="empty">\u2026</div>';
+ if(!INV.admin)return h+'<div class="hint" style="margin:10px 4px">'+diagTxt()+'</div>';
  var rows=INV.adminRows;
  if(rows==null)return h+'<div class="empty">\u2026</div>';
  if(!rows.length)return h+'<div class="empty">'+z('admNone')+'</div>';
@@ -4316,7 +4356,7 @@ function vAdm(){
   var p=r.profiles||{},o=isOver(r),cl=r.status==='paid'?'ok':(o?'bad':'pend'),n=off[r.host_id]||0,k1='p'+r.id,k2='r'+r.host_id;
   h+='<div class="panel"><div class="bk-row"><b>'+esc2(p.full_name||r.host_id.slice(0,8))+'</b><span class="status '+cl+'">'+z(r.status==='paid'?'stP':(o?'stO':'stU'))+'</span></div>'+
    '<div class="bk-row"><span>'+esc2(r.month)+' \u00B7 '+r.bookings_count+'</span><b>'+Number(r.amount)+' MAD</b></div>'+
-   '<div class="hint" style="font-size:12px">'+z('due')+' '+esc2(r.due_at)+' \u00B7 '+z('ref')+': <b class="rf16">'+esc2(r.ref)+'</b></div>'+
+   '<div class="hint" style="font-size:12px">'+z('due')+' '+esc2(r.due_at)+' \u00B7 '+z('ref')+': <b class="rf16" dir="ltr" style="unicode-bidi:isolate">'+esc2(r.ref)+'</b></div>'+
    (n?'<div class="hint" style="font-size:12px;color:#9a3f17">'+z('late').replace('%s',n)+(n>=2?' \u00B7 <b>'+z('off')+'</b>':'')+'</div>':'')+
    (p.removed?'<div class="hint" style="font-size:12px;color:#9a3f17"><b>'+z('removedL')+'</b></div>':'')+
    '<div class="btn-row" style="margin-top:8px"><button class="btn sm '+(r.status==='paid'?'ghost':'green')+'" onclick="admAct16(\''+k1+'\',\''+r.id+'\','+(r.status==='paid'?'false':'true')+')">'+(INV.askKey===k1?z('sure'):z(r.status==='paid'?'markU':'markP'))+'</button>'+
@@ -4345,19 +4385,22 @@ window.dwOpen15=function(){
  var add=function(){var p=document.querySelector('#dw15 .pn15');if(!p||document.getElementById('adb16')||!INV.admin)return;
   var b=document.createElement('button');b.type='button';b.id='adb16';b.className='it15 adm16';b.setAttribute('data-f',"open7('adm16');window.admLoad16()");b.setAttribute('onclick','dwGo15(this)');b.innerHTML='<span>\uD83D\uDEE1\uFE0F '+z('adm')+' \u2713</span>';
   var hd=p.querySelector('.hd15');if(hd&&hd.nextSibling)p.insertBefore(b,hd.nextSibling);else p.appendChild(b)};
- if(INV.admin)add();else checkAdmin(add)};
+ if(INV.admin)add();else{
+  var p=document.querySelector('#dw15 .pn15'),hd=p&&p.querySelector('.hd15');
+  if(p&&hd&&!document.getElementById('dg16')){var g=document.createElement('div');g.id='dg16';g.className='hint';g.style.cssText='font-size:11px;padding:6px 14px;background:#fff6e8';g.innerHTML=diagTxt();p.insertBefore(g,hd.nextSibling)}
+  checkAdmin(function(){add();updDiag()})}};
 /* visible admin marker: header pill + card on the Profile page */
 var _rn16=window.render;
 window.render=function(){
  var r=_rn16.apply(this,arguments);
  try{
-  if(A()&&!INV.adminChk&&!admTry){admTry=1;checkAdmin(function(){admTry=0})}
+  if(A()&&!admTry&&(!INV.adminChk||(INV.adminChk==='err'&&Date.now()-admLast>30000))){admTry=1;checkAdmin(function(){admTry=0})}
   var ab=document.querySelector('.appbar'),pill=document.getElementById('adp16');
   if(INV.admin&&ab&&!pill){var p=document.createElement('button');p.type='button';p.id='adp16';p.className='adp16';p.textContent='\uD83D\uDEE1\uFE0F '+z('adm');p.setAttribute('onclick',"open7('adm16');window.admLoad16()");ab.appendChild(p)}
   if(!INV.admin&&pill)pill.parentNode.removeChild(pill);
   var v=document.getElementById('view');
   if(!INV.admin&&A()&&v&&cur.view==='more'&&!document.getElementById('adc16')){var q=document.createElement('div');q.id='adc16';q.className='hint';q.style.cssText='font-size:11px;margin:6px 4px;text-align:center';
-   q.innerHTML=(INV.adminChk==='err'?z('admErr')+' ('+esc2(INV.adminErr)+')':(INV.adminChk==='no'?z('admNo')+' ('+esc2(INV.adminRaw)+')':z('admWait')))+' \u00B7 id '+esc2(String(uid13()||'').slice(0,8))+' \u00B7 <a href="#" onclick="window.checkAdmin16(function(){render()});return false">'+z('refresh')+'</a>';
+   q.innerHTML=diagTxt();
    v.appendChild(q)}
   if(INV.admin&&v&&cur.view==='more'&&!document.getElementById('adc16')){var d=document.createElement('div');d.id='adc16';d.className='panel adc16';
    d.innerHTML='<b>\uD83D\uDEE1\uFE0F '+z('admMark')+'</b><div class="hint" style="margin:4px 0 8px">'+esc2((A().user&&A().user.email)||'')+'</div><button class="btn sm" onclick="open7(\'adm16\');window.admLoad16()">'+z('adm')+'</button>';
