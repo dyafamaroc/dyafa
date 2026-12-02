@@ -4413,5 +4413,142 @@ setTimeout(function(){if(A()){window.loadInv16(function(){});checkAdmin(function
 
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<style>
+/* ===== v29: V2 home redesign ===== */
+#hb15{display:none!important}
+.mng2{display:flex;align-items:center;background:#fff;color:#C75B2A;border:none;border-radius:20px;min-height:36px;padding:0 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+.tools{display:flex;align-items:center;gap:8px}
+.sr14{position:static!important;top:auto!important;z-index:auto!important;background:transparent!important;box-shadow:none!important;margin:0 0 14px!important;padding:0!important}
+body.dark .sr14{background:transparent!important}
+.sr2card{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(60,35,20,.10);padding:12px}
+body.dark .sr2card{background:#241E1A}
+.sr2card .cb14{width:100%;margin-bottom:8px}
+.sr2card .cbv{display:flex;flex-direction:column;min-width:0;flex:1;text-align:start}
+.sr2card .cbv i{font-style:normal;font-size:11px;color:#6B7280;font-weight:700;line-height:1.2}
+.sr2card .cbv b{font-size:14px;font-weight:800;color:#2b2320;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dark .sr2card .cbv b{color:#F1E8DE}
+.sr2card .dt14 .dtxt{font-size:12.5px;letter-spacing:-.1px}
+.sr2card .go2{width:100%!important;margin-top:10px!important;font-size:15px;font-weight:800}
+.bn2{position:relative;border-radius:16px;overflow:hidden;height:180px;margin:0 0 16px;background:url(s_riad.jpg) center 60%/cover no-repeat,#1F4D3A;box-shadow:0 4px 14px rgba(30,60,40,.25)}
+.bn2:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(31,77,58,.88) 20%,rgba(31,77,58,.38) 60%,rgba(31,77,58,.12))}
+.bdg2{position:absolute;top:12px;background:linear-gradient(180deg,#ffe08a,#f0b94a);color:#5a3a00;font-size:12px;font-weight:800;border-radius:16px;padding:5px 12px;z-index:2}
+html[dir=rtl] .bdg2{right:12px}html[dir=ltr] .bdg2{left:12px}
+.bn2 .tx2{position:absolute;bottom:14px;right:16px;left:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.bn2 .tx2 b{color:#fff;font-size:22px;font-weight:800;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.cta2{background:#fff;color:#C75B2A;border:none;border-radius:12px;min-height:44px;padding:0 18px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.hs2{display:flex;justify-content:space-around;padding:2px 0 6px}
+.hs2 .cc14{flex:0 0 auto}
+.fc2{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px rgba(60,35,20,.10);cursor:pointer}
+body.dark .fc2{background:#241E1A}
+.fc2 .ph2{position:relative;height:190px;background-size:cover;background-position:center}
+.fc2 .bd2{padding:12px 14px 14px}
+.fc2 h3{font-size:18px;margin:0 0 4px;color:#2b2320}
+body.dark .fc2 h3{color:#F1E8DE}
+.fc2 .lc2,.fc2 .rt2{display:flex;align-items:center;gap:6px;font-size:14px;color:#6B7280;margin-bottom:6px}
+.fc2 .lc2 .ic14{width:16px;height:16px;flex:0 0 auto}
+.fc2 .rt2{margin-bottom:0}
+.fc2 .rt2 b{color:#2b2320;font-size:15px}
+body.dark .fc2 .rt2 b{color:#F1E8DE}
+.fc2 .pr2{display:flex;align-items:baseline;gap:6px;border-top:1px solid #EEE3D6;margin-top:10px;padding-top:10px;flex-wrap:wrap}
+body.dark .fc2 .pr2{border-color:#332a24}
+.fc2 .pr2 b{font-size:22px;color:#2b2320}
+body.dark .fc2 .pr2 b{color:#F1E8DE}
+.fc2 .pr2 span{font-size:13px;color:#6B7280}
+.ht2{position:absolute;top:10px;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.95);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html[dir=rtl] .ht2{left:10px}html[dir=ltr] .ht2{right:10px}
+.ht2 .ic14{width:22px;height:22px}
+.navbar{padding-bottom:env(safe-area-inset-bottom)!important}
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+</style>
+<script>
+/* ===== v29: V2 home redesign ===== */
+(function(){
+var L2={manage:['إدارة ضيافة','Gérer Dyafa','Manage Dyafa']};
+function z2(k){var a=L2[k];return a[S.lang==='ar'?0:S.lang==='fr'?1:2]}
+function dPlus(n){var d=todayD();d.setDate(d.getDate()+n);return key(d)}
+/* default dates + guests so search rows always show real values */
+if(!H4.inn||H4.inn<dPlus(0))H4.inn=dPlus(0);
+if(!H4.out||H4.out<=H4.inn)H4.out=dPlus(2);
+if(!H4.guests||H4.guests<2)H4.guests=2;
+function fmtD2(v){if(!v)return '--';try{return new Intl.DateTimeFormat(S.lang==='ar'?'ar-MA':S.lang==='fr'?'fr-FR':'en-GB',{weekday:'long',day:'numeric',month:'long'}).format(new Date(v+'T12:00:00'))}catch(e){return v}}
+window.dpick14=function(el){var s=document.getElementById(el.id+'-t');if(s){s.textContent=el.value?fmtD2(el.value):'--';s.className='dtxt'+(el.value?'':' ph')}};
+/* featured sample riad — spec data only, injected once */
+var feat=window.S.hosts.filter(function(h){return h.fam==='دار السلام'})[0];
+if(!feat){
+ feat={id:'feat2',fam:'دار السلام',title:'رياض دار السلام',city:'Marrakech',price:680,cap:6,rooms:4,emoji:'🌴',grad:['#B5482E','#E8967A'],verified:true,rating:4.8,nrev:120,amen:['wifi','pool','breakfast','parking'],photos:['s_riad.jpg'],lat:31.6295,lon:-7.9811,sample13:true,rules:{smoke:false,pets:false,cin:'14:00',cout:'11:00',alc:false},desc:{ar:'رياض تقليدي فالمدينة القديمة ديال مراكش، فناء داخلي وتراس.',fr:'Riad traditionnel dans la médina de Marrakech, patio et terrasse.',en:'Traditional riad in the Marrakech medina, patio and terrace.'}};
+ window.S.hosts.unshift(feat);
+ try{save()}catch(e){}
+}
+window._v29feat=feat;
+window.renderTools=function(){
+ var el=document.getElementById('tools');if(!el)return;
+ var br=document.getElementById('brand');if(br)br.innerHTML='<span class="bw14"><b>ضيافة</b><small>Dyafa</small></span>';
+ el.innerHTML='<button class="mng2" type="button" onclick="dwOpen15()">'+z2('manage')+'</button><button class="ib" id="bell" onclick="go(\'notifs\')" aria-label="notifications"></button>';
+};
+window.renderNav=function(){
+ var n=document.getElementById('nav');if(!n)return;n.className='navbar nav5';
+ var hv=cur.view,tabs=[['home','l_home',t('home')],['map','l_pin',t('map')],['favs','l_heart',t('favs')],['msgs','l_chat',t('msgs')],['bookings','l_cal',z14('mb')]];
+ n.innerHTML=tabs.map(function(x){var on=(hv===x[0])||(x[0]==='msgs'&&hv==='chat')||(x[0]==='bookings'&&hv==='success');return '<button class="'+(on?'on':'')+'" onclick="tab(\''+x[0]+'\')"><img class="ico nv" src="'+x[1]+(on?'_t':'_g')+'.svg" alt=""><span class="lb">'+x[2]+'</span></button>'}).join('');
+};
+var sr2=function(){
+ var gopt='';for(var i=1;i<=8;i++)gopt+='<option value="'+i+'"'+(H4.guests===i?' selected':'')+'>'+i+'</option>';
+ var td=dPlus(0);
+ return '<div class="sr14" id="sr14"><div class="sr2card">'
+ +'<button type="button" class="cb14" id="s-city" onclick="pickCity5(\'home\')">'+icon14('l_pin')+'<span class="cbv"><i>'+z14('city')+'</i><b class="'+(H4.q?'':'dtxt ph')+'">'+(H4.q?cn(H4.q):z14('any'))+'</b></span></button>'
+ +'<div class="r2">'
+ +'<div class="dt14"><label>'+z14('cin')+'</label><span id="s-in-t" class="dtxt'+(H4.inn?'':' ph')+'">'+(H4.inn?fmtD2(H4.inn):'--')+'</span><input type="date" id="s-in" min="'+td+'" value="'+(H4.inn||'')+'" onchange="H4.inn=this.value;dpick14(this)"></div>'
+ +'<div class="dt14"><label>'+z14('cout')+'</label><span id="s-out-t" class="dtxt'+(H4.out?'':' ph')+'">'+(H4.out?fmtD2(H4.out):'--')+'</span><input type="date" id="s-out" min="'+td+'" value="'+(H4.out||'')+'" onchange="H4.out=this.value;dpick14(this)"></div>'
+ +'<div class="dt14"><label>'+z14('gst')+'</label><span class="dtxt" id="s-g-t">'+(H4.guests||2)+'</span><select id="s-g" onchange="H4.guests=+this.value;document.getElementById(\'s-g-t\').textContent=this.value">'+gopt+'</select></div>'
+ +'</div>'
+ +'<button type="button" class="go14 go2" onclick="doSearch14()">'+z14('srch')+'</button>'
+ +'</div></div>';
+};
+var bn2=function(){
+ return '<section class="bn2" id="bn2">'
+ +'<div class="bdg2">'+z14('fee')+'</div>'
+ +'<div class="tx2"><b>'+z14('ban')+'</b><button type="button" class="cta2" onclick="toFeat14()">'+z14('hello')+'</button></div>'
+ +'</section>';
+};
+var CIT2=[['Marrakech','u_marrakech.jpg'],['Fes','u_fes.jpg'],['Casablanca','u_casablanca.jpg']];
+var disc2=function(){
+ return '<div class="h14t">'+z14('disc')+'</div><div class="hs2">'+CIT2.map(function(c){
+  return '<div class="cc14'+(H4.q===c[0]?' on':'')+'" onclick="cityTap14(\''+c[0]+'\')"><span class="im" style="background-image:url('+c[1]+')"></span><span class="nm">'+cn(c[0])+'</span></div>'
+ }).join('')+'</div>';
+};
+function tot2(h){if(!H4.inn||!H4.out||H4.out<=H4.inn)return '';var n=nightsBetween(H4.inn,H4.out);if(!n||n<1)return '';return '<span> · '+z14('tot')+' '+(h.price*n)+' MAD</span>'}
+function rt2(h){return (h.nrev||0)?'<b>★ '+Number(h.rating).toFixed(1)+'</b><span> · '+h.nrev+' '+t('reviews')+'</span>':'<span>'+z14('newh')+'</span>'}
+var fc2=function(h){
+ return '<div class="fc2" onclick="go(\'host\','+JSON.stringify(h.id)+')">'
+ +'<div class="ph2" style="'+photoStyle(h,0)+'">'+photoInner(h)
+ +'<button class="ht2'+(isFav(h.id)?' favon':'')+'" onclick="toggleFav('+JSON.stringify(h.id)+',event)" aria-label="'+t('save_fav')+'">'+icon14('l_heart')+'</button></div>'
+ +'<div class="bd2"><h3>'+esc(h.title||h.fam)+'</h3>'
+ +'<div class="lc2">'+icon14('l_pin')+'<span>'+cn(h.city)+'</span></div>'
+ +'<div class="rt2">'+rt2(h)+'</div>'
+ +'<div class="pr2"><b>'+fmtMoney(h.price)+'</b><span>/ '+z14('nt')+'</span>'+tot2(h)+'</div>'
+ +'</div></div>';
+};
+function c2(h){
+ return '<div class="c14" onclick="go(\'host\','+JSON.stringify(h.id)+')"><div class="ph14" style="'+photoStyle(h,0)+'">'+photoInner(h)
+ +'<button class="ht14'+(isFav(h.id)?' favon':'')+'" onclick="toggleFav('+JSON.stringify(h.id)+',event)" aria-label="'+t('save_fav')+'">'+icon14('l_heart')+'</button></div>'
+ +'<div class="bd14"><h3>'+esc(h.title||h.fam)+'</h3><div class="lc2">'+icon14('l_pin')+' '+cn(h.city)+'</div><div class="ft14"><span class="rt14">'+rt2(h)+'</span><span class="pr14"><b>'+fmtMoney(h.price)+'</b><span>/'+z14('nt')+'</span>'+'</span></div></div></div>';
+}
+window.vHome=function(){
+ if(H4.loading)return '<div class="sk" style="height:96px;margin-bottom:14px"></div><div class="sk" style="height:150px;margin-bottom:14px"></div><div class="sk skcard"></div>';
+ var rest=window.S.hosts.filter(function(h){return h!==feat&&!h.rem&&!h.susp});
+ if(H4.q)rest=rest.filter(function(h){return h.city===H4.q});
+ var smp=window.S.hosts.some(function(h){return !h.remote||h.sample13})?'<div class="smp14">'+z14('sampl')+'</div>':'';
+ var body=rest.length?rest.map(c2).join(''):'<div class="empty14">'+z14('nores')+'</div>';
+ var fb='<button type="button" class="fb14" onclick="fl14Open()">'+icon14('l_sliders')+'<span>'+z14('filt')+'</span></button>';
+ return sr2()+bn2()+disc2()+'<div class="fh14" id="feat14"><div class="h14t" style="margin:0">'+z14('feat')+'</div>'+fb+'</div>'+fc2(feat)+smp+body;
+};
+/* vHost: use title (رياض دار السلام) when present */
+var _vHost29=window.vHost;
+window.vHost=function(){var out=_vHost29();try{var h=getHost(cur.hostId||(cur.arg));if(h&&h.title){var old='<div class="sh15"><h1>'+sh(t('family'))+' '+esc(h.fam)+'</h1>';out=out.replace(old,'<div class="sh15"><h1>'+esc(h.title)+'</h1>')}}catch(e){}return out};
+/* logo click goes home */
+var _r29=window.render;
+window.render=function(){_r29();try{var lg=document.querySelector('.logo14');if(lg)lg.setAttribute('onclick',"tab('home')")}catch(e){}};
+})();
+</script>
+
 </body>
 </html>
