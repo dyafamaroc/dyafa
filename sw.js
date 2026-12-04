@@ -1,4 +1,4 @@
-var C="dyafa-v65";
+var C="dyafa-v66";
 self.addEventListener("install",function(e){self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);if(u.origin!==location.origin)return;e.respondWith(fetch(r).then(function(x){var c=x.clone();caches.open(C).then(function(h){h.put(r,c)});return x}).catch(function(){return caches.match(r)}))});
