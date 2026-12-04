@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className+=' bp67';setTimeout(function(){document.documentElement.className=document.documentElement.className.replace(/\s*\bbp67\b/g,'')},5000)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Dyafa - ضيافة</title>
 <style>
@@ -3334,11 +3335,13 @@ function rid(u){S.rid=S.rid||{};S.nrid=S.nrid||100000;if(!S.rid[u])S.rid[u]=S.nr
 function uuidOf(id){var m=S.rid||{};for(var k in m)if(m[k]===id)return k;return null}
 function mapL(r){
  var ph=(r.listing_photos||[]).slice().sort(function(a,b){return a.position-b.position}).map(function(p){return p.url}).filter(function(u){return String(u).indexOf('1795753127856_0')<0});
+ var fb67=false;if(!ph.length&&(r.amenities||[]).indexOf('sample')<0&&window.fbPhoto67){var fp=window.fbPhoto67(r.city);if(fp){ph=[fp];fb67=true}}
  var am=(r.amenities||[]).slice(),smp=am.indexOf('sample')>-1;am=am.filter(function(x){return x!=='sample'});
  var cdN=null,cinN='14:00',rmN=0,d=r.description||'',dd={ar:d,fr:d,en:d};
  try{var j=JSON.parse(d);if(j&&typeof j==='object'&&(j.ar||j.fr||j.en)){rmN=+j.rooms||0;cdN=j.cond||null;cinN=j.cin||'14:00';dd={ar:j.ar||j.fr||j.en,fr:j.fr||j.en||j.ar,en:j.en||j.fr||j.ar,fe:j.fe||null,x53:j.x53||null,y55:j.y55||null,rs:j.rs||null}}}catch(e){}
  var id=rid(r.id),c=COORD[r.city]||[31.8,-7.1];
- return {cond:cdN,rooms:rmN,id:id,uuid:r.id,remote:true,susp:!!r.suspended,rem:!!r.removed,sample13:smp,hostUid:r.host_id,hostName:r.profiles&&r.profiles.full_name||'',fam:r.title,city:r.city,price:+r.nightly_price,cap:r.max_guests||2,emoji:'\uD83C\uDFE1',grad:G[id%G.length],verified:false,rating:0,nrev:0,amen:am,photos:ph,lat:r.lat!=null?r.lat:c[0],lon:r.lon!=null?r.lon:c[1],desc:dd,rules:{smoke:false,pets:false,cin:'14:00',cout:'11:00',alc:false},mine:false,blk13:{}}
+ if(window.descFix67)dd=window.descFix67(dd,r);
+ return {cond:cdN,rooms:rmN,id:id,uuid:r.id,remote:true,fb67:fb67,susp:!!r.suspended,rem:!!r.removed,sample13:smp,hostUid:r.host_id,hostName:r.profiles&&r.profiles.full_name||'',fam:r.title,city:r.city,price:+r.nightly_price,cap:r.max_guests||2,emoji:'\uD83C\uDFE1',grad:G[id%G.length],verified:false,rating:0,nrev:0,amen:am,photos:ph,lat:r.lat!=null?r.lat:c[0],lon:r.lon!=null?r.lon:c[1],desc:dd,rules:{smoke:false,pets:false,cin:'14:00',cout:'11:00',alc:false},mine:false,blk13:{}}
 }
 function loadListings(cb){
  api('GET','/rest/v1/listings?select=*,profiles!listings_host_id_fkey(full_name),listing_photos(url,position)&active=eq.true&order=created_at.asc',null,null,function(e,d){
@@ -4098,7 +4101,7 @@ window.toPay=function(){
 /* ---------- edit listing ---------- */
 window.editOpen15=function(id){
  var h=getHost(id);if(!h)return;
- cur.ed15={id:id,photos:(h.photos||[]).slice(),am:(h.amen||[]).slice(),fam:h.fam,city:h.city,price:h.price,cap:h.cap||4,rooms:h.rooms||1,desc:(h.desc&&(h.desc[S.lang]||h.desc.en))||'',cin:(h.rules&&h.rules.cin)||'14:00',busy:0};
+ cur.ed15={id:id,photos:(h.fb67?[]:(h.photos||[])).slice(),am:(h.amen||[]).slice(),fam:h.fam,city:h.city,price:h.price,cap:h.cap||4,rooms:h.rooms||1,desc:(h.desc&&(h.desc[S.lang]||h.desc.en))||'',cin:(h.rules&&h.rules.cin)||'14:00',busy:0};
  cur.cd15=cdCopy(h.cond||{who:[],noalc:false,nosmoke:h.rules&&h.rules.smoke===false,nopets:h.rules&&h.rules.pets===false,quiet:false});
  open7('edit15')};
 function keepEd(){var e=cur.ed15;if(!e)return;e.fam=gv('ed-fam')||e.fam;e.city=gv('ed-city')||e.city;e.price=gv('ed-price');e.cap=gv('ed-cap')||e.cap;e.rooms=gv('ed-rooms')||e.rooms;e.desc=gv('ed-desc');e.cin=gv('ed-cin')||e.cin;if(document.getElementById('ed-fc')||document.getElementById('ed-fx'))e.fe52=feRead52('ed')}
@@ -8941,7 +8944,7 @@ setTimeout(ledNotify,8000);setInterval(ledNotify,6*3600000);
 })();
 </script>
 <script>(function(){var _b=window.bookedSet;if(!_b)return;window.bookedSet=function(h){var all=S.bookings;S.bookings=all.filter(function(b){return b.status!=='declined'});try{return _b(h)}finally{S.bookings=all}}})();</script>
-<script>(function(){var V=66,NEW=0;
+<script>(function(){var V=67,NEW=0;
 function lg(){return (window.S&&S.lang)||'ar'}
 function tx(a,f,e){var l=lg();return l==='ar'?a:l==='fr'?f:e}
 function lbl(g){var t='v'+V;if(NEW)t+=' \u00B7 '+(g?tx('تحديث جديد متوفر v'+NEW,'Mise \u00E0 jour v'+NEW+' disponible','Update v'+NEW+' available'):tx('تحديث جديد متوفر v'+NEW+' (ضغط باش تنسخ الرابط)','Mise \u00E0 jour v'+NEW+' disponible (touchez pour copier le lien)','Update v'+NEW+' available (tap to copy link)'));return t}
@@ -9168,6 +9171,308 @@ applyGuest();watch();
 recovery();
 setTimeout(function(){applyGuest();build(false);fixCities()},50);
 })();</script>
+<!-- v67: real URLs + back, search results page, featured on top, safe area, real photos, tooltips, guest bell -->
+<style id="st67">
+.bp67 #nav,.bp67 .appbar{visibility:hidden}
+#nav{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;min-height:64px}
+#nav button{padding-top:6px!important;padding-bottom:6px!important}
+#dw15{bottom:var(--nv67,76px)!important;height:auto!important}
+.modal:not(#sheet4){bottom:var(--nv67,76px)!important}
+.sticky{bottom:var(--nv67,76px)!important}
+body.hv67 #view{padding-bottom:var(--pb67,260px)!important}
+.bkw67{display:flex;justify-content:flex-start;margin:2px 4px 4px}
+.bk67{width:38px;height:38px;border-radius:50%;border:1px solid #ecdcc0;background:#fffaf0;color:#2b2320;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(90,50,10,.15);cursor:pointer}
+.lm44{padding:2px 16px 10px!important;scroll-padding:0 16px}
+.lm44 .lmc44{scroll-snap-align:start}
+.ft67{margin:6px 2px 8px}
+.ft67 .h14t{font-size:18px;font-weight:900;color:#1F4D3A;margin:6px 6px 8px}
+.ft67row{display:flex;gap:12px;overflow-x:auto;padding:2px 6px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ft67row::-webkit-scrollbar{display:none}
+.ft67row .c14{flex:0 0 78%;max-width:300px;scroll-snap-align:start;margin:0}
+.ft67row:only-child .c14{flex-basis:100%;max-width:none}
+.f67r{margin:2px 4px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.f67r span{background:#fffaf0;border:1px solid #ecdcc0;border-radius:14px;padding:4px 10px;font-size:12.5px;font-weight:700;color:#5a4a3c}
+.rs67t{font-size:20px;font-weight:900;color:#2b2320;margin:6px 4px}
+.rs67n{margin:0 6px 10px;font-size:13px;color:#8a7c70;font-weight:700}
+.rs67e{margin:14px 6px;padding:18px 14px;border-radius:18px;background:#fffaf0;border:1px solid #ecdcc0;text-align:center;color:#5a4a3c;font-weight:700;line-height:1.6}
+.rs67e button{margin-top:12px}
+.nm67{margin:14px 8px;padding:14px;border-radius:16px;background:#fffaf0;border:1px solid #ecdcc0;text-align:center;font-weight:700;color:#5a4a3c}
+.rv67{padding:16px 12px;text-align:center;color:#6b5d50;font-size:14px;font-weight:700;line-height:1.6}
+.bn67{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.bn67 div{background:#fffaf0;border-radius:20px;padding:22px 18px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.bn67 p{font-size:16px;font-weight:800;color:#2b2320;line-height:1.6;margin:0 0 14px}
+.bn67 button{display:block;width:100%;margin:6px 0}
+.cr67{font-size:11px;color:#8a7c70;margin:2px 8px 8px;text-align:center}
+.cr67 a{color:#8a7c70}
+/* map price pin: pill with the tip on the exact point */
+.pin41{position:absolute!important;left:50%!important;bottom:calc(50% + 7px)!important;transform:translateX(-50%);width:auto!important;min-width:58px;height:26px!important;border-radius:13px!important;flex-direction:row!important;gap:3px;padding:0 9px;white-space:nowrap;border-width:2px!important}
+.pin41 b{font-size:13px!important}.pin41 span{font-size:10px!important}
+.pin41:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:#C75B2A;border-bottom:0}
+.pin41.sel:after{border-top-color:#1F4D3A}
+.mapframe{height:270px!important}
+</style>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function lg(){return (window.S&&S.lang)||'ar'}
+function tr(a,f,e){var l=lg();return l==='fr'?f:l==='en'?e:a}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function logged(){try{return !!(window.A13&&A13())}catch(e){return false}}
+function norm(v){v=String(v||'').toLowerCase();try{v=v.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}v=v.replace(/[\u064B-\u065F]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064A');return v.replace(/[^a-z0-9\u0600-\u06FF ]+/g,' ').replace(/\s+/g,' ').replace(/^ | $/g,'')}
+function slug(en){return String(en||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function cityRow(en){var D=window.CITYDB||[];for(var i=0;i<D.length;i++)if(D[i][0]===en)return D[i];return null}
+function cityBySlug(s){var D=window.CITYDB||[];for(var i=0;i<D.length;i++)if(slug(D[i][0])===s)return D[i][0];return ''}
+function cname(en){try{return window.cn?cn(en):en}catch(e){return en}}
+
+/* ---------- data helpers used by mapL ---------- */
+window.fbPhoto67=function(city){var sl=slug(city);return {chefchaouen:'chefchaouen_1.jpg'}[sl]||null};
+window.descFix67=function(dd,r){
+ try{var a=String(dd.ar||''),e=String(dd.en||'');
+  if(!/^\u0639\u0627\u0626\u0644\u0629 \u062C\u062F\u064A\u062F\u0629/.test(a)&&!/^New family in/i.test(e))return dd;
+  var row=cityRow(r.city)||[r.city,r.city,r.city],cap=r.max_guests||2,pr=r.nightly_price,wifi=(r.amenities||[]).indexOf('wifi')>-1;
+  var o={};for(var k in dd)o[k]=dd[k];
+  o.ar='\u0625\u0642\u0627\u0645\u0629 \u0639\u0646\u062F \u0639\u0627\u0626\u0644\u0629 '+(r.title||'')+' \u0641'+row[1]+': \u062F\u0627\u0631 \u0643\u062A\u0633\u0639 \u062D\u062A\u0649 '+cap+' \u0636\u064A\u0648\u0641'+(wifi?'\u060C \u0645\u0639 WiFi':'')+'. \u0627\u0644\u062B\u0645\u0646 '+pr+' \u062F\u0631\u0647\u0645 \u0644\u0644\u064A\u0644\u0629.';
+  o.fr='S\u00e9jour chez la famille '+(r.title||'')+' \u00e0 '+row[2]+' : maison pour '+cap+' personnes'+(wifi?', avec WiFi':'')+'. '+pr+' MAD la nuit.';
+  o.en='Stay with the '+(r.title||'')+' family in '+row[3]+': a home for up to '+cap+' guests'+(wifi?', with WiFi':'')+'. '+pr+' MAD per night.';
+  return o}catch(x){return dd}
+};
+
+/* ---------- URL router ---------- */
+var RT={D:0,pop:0,last:null,menuD:-1,init:0},H0=String(location.hash||'');
+function routeOf(){
+ var v=cur.view;
+ if(v==='home')return '#/';
+ if(v==='city')return '#/city/'+slug(window.CITY45||cur.city||'');
+ if(v==='host'||v==='book'||v==='chat')return '#/stay/'+(cur.hostId!=null?cur.hostId:'')+(v==='book'?'/book':v==='chat'?'/chat':'');
+ if(v==='map')return '#/map';
+ if(v==='favs')return '#/favorites';
+ if(v==='msgs')return '#/messages';
+ if(v==='bookings')return '#/bookings';
+ if(v==='notifs')return '#/notifications';
+ if(v==='more')return '#/more';
+ if(v==='results67')return '#/search';
+ if(v==='report')return '#/page/'+(cur.v7||'');
+ return '#/'+v;
+}
+function recHash(){return /access_token|type=recovery|error_code|error=/.test(String(location.hash||''))}
+function sync(){
+ if(recHash())return;
+ var r=routeOf();
+ if(!RT.init){RT.init=1;RT.last=r;if(H0.length<3){try{history.replaceState({d:0},'',location.pathname+location.search)}catch(e){}}else{try{history.replaceState({d:0},'',location.pathname+location.search)}catch(e){}}return}
+ if(r===RT.last){if(RT.pop){RT.pop=0}return}
+ RT.last=r;
+ if(RT.pop){RT.pop=0;try{history.replaceState({d:RT.D},'',r)}catch(e){}return}
+ RT.D++;try{history.pushState({d:RT.D},'',r)}catch(e){}
+}
+function openRoute(h){
+ h=String(h||location.hash||'');var m=h.replace(/^#\/?/,'').split('/'),k=m[0]||'',a=decodeURIComponent(m[1]||'');
+ RT.pop=1;
+ try{
+  if(!k||k==='home'){tab('home')}
+  else if(k==='city'){var en=cityBySlug(a);if(en){window.CITY45=en;go('city',null,true)}else tab('home')}
+  else if(k==='stay'){var f=null;(S.hosts||[]).forEach(function(x){if(String(x.id)===a)f=x});if(f){go('host',f.id,true);if(m[2]==='book'){}}else tab('home')}
+  else if(k==='map')tab('map');
+  else if(k==='favorites')tab('favs');
+  else if(k==='messages')tab('msgs');
+  else if(k==='bookings')tab('bookings');
+  else if(k==='more')tab('more');
+  else if(k==='notifications')go('notifs',null,true);
+  else if(k==='search'){if(cur.res67)go('results67',null,true);else tab('home')}
+  else if(k==='page'&&a){try{open7(a)}catch(e){tab('home')}}
+  else tab('home');
+ }catch(e){try{tab('home')}catch(x){}}
+ RT.pop=0;
+}
+var _core=window.goBack;
+var _dbk=window.dyafaBack;
+function backAll(){
+ if(cur.view==='processing')return true;
+ if(RT.D>0&&!recHash()){try{history.back();return true}catch(e){}}
+ return _core.apply(this,arguments)
+}
+window.goBack=backAll;
+window.dyafaBack=function(){
+ var g=$('gate13');
+ if(_dbk&&g&&!/\bg66guest\b/.test(document.body.className)){return _dbk.apply(this,arguments)}
+ var q=document.querySelector('#dw15.on');if(q&&window.dwClose15){dwClose15();return true}
+ return backAll.apply(this,arguments)
+};
+window.addEventListener('popstate',function(e){
+ if(recHash())return;
+ var s=e.state,d=(s&&typeof s.d==='number')?s.d:0,left=RT.D;
+ if(d<left){
+  RT.D=d;
+  var hasH=false;try{hasH=hist&&hist.length>0}catch(x){}
+  if(hasH&&cur.view!=='processing'){RT.pop=1;try{_core.call(window)}catch(x){}RT.pop=0;
+   var want=location.hash||'#/',got=routeOf();if(got!==want&&!(want==='#/'||want===''||want===location.pathname)){openRoute(location.hash)}
+  }else openRoute(location.hash);
+  if(RT.menuD===left){RT.menuD=-1;setTimeout(function(){try{dwOpen15()}catch(x){}},60)}
+ }else{RT.D=d;openRoute(location.hash)}
+});
+var _dg=window.dwGo15;
+if(_dg)window.dwGo15=function(b){var r=_dg.apply(this,arguments);setTimeout(function(){RT.menuD=RT.D},0);return r};
+
+/* ---------- guest: login message ---------- */
+function loginNote(){
+ if($('bn67'))return;
+ var d=document.createElement('div');d.id='bn67';d.className='bn67';
+ d.innerHTML='<div><p>'+tr('\u0633\u062C\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0628\u0627\u0634 \u062A\u0633\u062A\u0639\u0645\u0644 \u0647\u0627\u062F \u0627\u0644\u062E\u062F\u0645\u0629','Connectez-vous pour utiliser ce service','Sign in to use this feature')+'</p><button class="btn" type="button" id="bn67a">'+tr('\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644','Se connecter','Sign in')+'</button><button class="btn ghost" type="button" id="bn67c">'+tr('\u0625\u063A\u0644\u0627\u0642','Fermer','Close')+'</button></div>';
+ document.body.appendChild(d);
+ function cl(){if(d.parentNode)d.parentNode.removeChild(d)}
+ $('bn67c').onclick=cl;d.onclick=function(e){if(e.target===d)cl()};
+ $('bn67a').onclick=function(){cl();try{open7('acct13')}catch(e){}};
+}
+window.loginNote67=loginNote;
+document.addEventListener('click',function(e){var t=e.target;while(t&&t!==document.body){if(t.id==='bell34'&&!logged()){e.stopImmediatePropagation();e.preventDefault();loginNote();return}t=t.parentNode}},true);
+var _go=window.go;
+window.go=function(v,d,n){
+ if(v==='notifs'&&!logged()){loginNote();return}
+ return _go.apply(this,arguments)};
+
+/* ---------- search results page ---------- */
+function hostsReal(){return (window.S&&S.hosts||[]).filter(function(h){return h.remote&&!h.sample13&&!h.rem&&!h.susp})}
+function phStyle(h){return h.photos&&h.photos[0]?'background-image:url('+esc(h.photos[0])+')':'background:linear-gradient(135deg,'+h.grad[0]+','+h.grad[1]+')'}
+function favL(){return tr('\u0623\u0636\u0641 \u0625\u0644\u0649 \u0627\u0644\u0645\u0641\u0636\u0644\u0629','Ajouter aux favoris','Add to favorites')}
+function cardH(h){
+ var nrv=h.nrev||0,rate=nrv?'<span class="st14">\u2605 '+Number(h.rating).toFixed(1)+'</span> <span class="rc14">('+nrv+')</span>':'<span class="nw14">'+tr('\u062C\u062F\u064A\u062F','Nouveau','New')+'</span>';
+ var fv=window.isFav&&isFav(h.id);
+ return '<div class="c14" onclick="go(\'host\','+h.id+')"><div class="ph14 '+(h.photos&&h.photos[0]?'img':'')+'" style="'+phStyle(h)+'"><button class="ht14" type="button" onclick="toggleFav('+h.id+',event)" aria-label="'+favL()+'" title="'+favL()+'"><img class="ic14" src="'+(fv?'l_heartfill.svg':'l_heart.svg')+'" alt=""></button></div><div class="bd14"><h3>'+esc(t('family'))+' '+esc(h.fam)+'</h3><div class="lc14"><img class="ic14" src="l_pin.svg" alt=""><span>'+esc(cname(h.city))+'</span></div><div class="rt14">'+rate+'</div><div class="pr14"><div><b>'+h.price+' '+tr('\u062F\u0631\u0647\u0645','MAD','MAD')+'</b><small> / '+tr('\u0644\u064A\u0644\u0629','nuit','night')+'</small></div></div></div></div>'}
+function matchHosts(q){
+ var n=norm(q.q);
+ return hostsReal().filter(function(h){
+  if((h.cap||2)<(q.guests||1))return false;
+  if(!n)return true;
+  var row=cityRow(h.city)||[h.city,h.city,h.city,h.city];
+  var names=[row[0],row[1],row[2],row[3],h.fam].map(norm);
+  for(var i=0;i<names.length;i++){if(names[i]&&(names[i].indexOf(n)>-1||(n.length>2&&n.indexOf(names[i])>-1)))return true}
+  return false})}
+function fmtD(d){try{var x=new Date(d+'T12:00:00');return x.toLocaleDateString(lg()==='ar'?'ar-MA':lg()==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'})}catch(e){return d}}
+function viewResults(){
+ var q=cur.res67||{q:'',guests:1},list=matchHosts(q),loading=!(window.S&&S.lastLoad13);
+ var ch='';
+ if(q.q)ch+='<span>'+esc(q.q)+'</span>';
+ if(q.inn&&q.out)ch+='<span>'+esc(fmtD(q.inn))+' \u2192 '+esc(fmtD(q.out))+'</span>';
+ ch+='<span>'+(q.guests||1)+' '+tr('\u0636\u064A\u0648\u0641','invit\u00e9s','guests')+'</span>';
+ var h='<div class="bkw67"><button class="bk67" type="button" onclick="goBack()" aria-label="'+tr('\u0631\u062C\u0648\u0639','Retour','Back')+'" title="'+tr('\u0631\u062C\u0648\u0639','Retour','Back')+'">'+(document.documentElement.dir==='rtl'||getComputedStyle(document.body).direction==='rtl'?'\u2192':'\u2190')+'</button></div>';
+ h+='<div class="rs67t">'+tr('\u0646\u062A\u0627\u0626\u062C \u0627\u0644\u0628\u062D\u062B','R\u00e9sultats de recherche','Search results')+'</div><div class="f67r">'+ch+'</div>';
+ if(!list.length){
+  h+='<div class="rs67e">'+(loading?tr('\u062C\u0627\u0631\u064A \u0627\u0644\u062A\u062D\u0645\u064A\u0644...','Chargement...','Loading...'):tr('\u0645\u0627 \u0643\u0627\u064A\u0646\u0629 \u062D\u062A\u0649 \u0625\u0642\u0627\u0645\u0629 \u0645\u0637\u0627\u0628\u0642\u0629 \u062F\u0627\u0628\u0627. \u062C\u0631\u0628 \u0645\u062F\u064A\u0646\u0629 \u0623\u062E\u0631\u0649 \u0623\u0648 \u0642\u0644\u0644 \u0639\u062F\u062F \u0627\u0644\u0636\u064A\u0648\u0641.','Aucun s\u00e9jour ne correspond pour le moment. Essayez une autre ville ou moins de voyageurs.','No stays match yet. Try another city or fewer guests.')+'<br><button class="btn" type="button" onclick="goBack()">'+tr('\u0631\u062C\u0648\u0639 \u0644\u0644\u0628\u062D\u062B','Modifier la recherche','Change search')+'</button>')+'</div>';
+ }else{
+  h+='<div class="rs67n">'+list.length+' '+tr(list.length===1?'\u0625\u0642\u0627\u0645\u0629':'\u0625\u0642\u0627\u0645\u0627\u062A',list.length===1?'s\u00e9jour':'s\u00e9jours',list.length===1?'stay':'stays')+'</div>'+list.map(cardH).join('');
+ }
+ return h}
+window.doSearch14=(function(prev){return function(){
+ var i=$('s-city34'),q=i?i.value.replace(/^\s+|\s+$/g,''):'';
+ var H=window.H4||{};
+ cur.res67={q:q,inn:H.inn,out:H.out,guests:H.guests||1};
+ try{sessionStorage.setItem('dy_res67',JSON.stringify(cur.res67))}catch(e){}
+ go('results67');window.scrollTo(0,0)}})(window.doSearch14);
+try{var sr=sessionStorage.getItem('dy_res67');if(sr)cur.res67=JSON.parse(sr)}catch(e){}
+
+/* ---------- home: featured on top, cities filter ---------- */
+function featured(){
+ var old=$('ft67');if(old&&old.parentNode)old.parentNode.removeChild(old);
+ var v=$('view'),sr=$('sr14');if(!v||!sr||cur.view!=='home')return;
+ if(!(window.S&&S.lastLoad13))return;
+ var l=hostsReal();if(!l.length)return;
+ var d=document.createElement('div');d.id='ft67';d.className='ft67';
+ d.innerHTML='<div class="h14t">'+esc(t('featured'))+'</div><div class="ft67row">'+l.slice(0,6).map(cardH).join('')+'</div>';
+ sr.parentNode.insertBefore(d,sr.nextSibling)}
+window.toFeat14=function(){var e=$('ft67');if(e){var y=e.getBoundingClientRect().top+(window.pageYOffset||0)-70;window.scrollTo({top:y,behavior:'smooth'})}};
+function filterCities(){
+ var i=$('s-city34'),box=document.querySelector('#view .dcw41');if(!i||!box)return;
+ var n=norm(i.value),kids=box.children,shown=0,old=$('nm67');if(old&&old.parentNode)old.parentNode.removeChild(old);
+ for(var k=0;k<kids.length;k++){
+  var el=kids[k],oc=(el.getAttribute('onclick')||'')+((el.querySelector('[onclick]')||{getAttribute:function(){return ''}}).getAttribute('onclick')||''),m=oc.match(/cityTap14\('([^']+)'\)/),ok=true;
+  if(n){ok=false;var names=[];if(m){var row=cityRow(m[1]);if(row)names=[row[0],row[1],row[2],row[3]];else names=[m[1]]}else names=[el.innerText];
+   for(var j=0;j<names.length;j++){if(norm(names[j]).indexOf(n)>-1)ok=true}}
+  el.style.display=ok?'':'none';if(ok)shown++}
+ if(n&&!shown){var m2=document.createElement('div');m2.id='nm67';m2.className='nm67';m2.textContent=tr('\u0645\u0627 \u0644\u0642\u064A\u0646\u0627 \u062D\u062A\u0649 \u0645\u062F\u064A\u0646\u0629 \u0628\u0647\u0627\u062F \u0627\u0644\u0627\u0633\u0645','Aucune ville trouv\u00e9e','No city found');box.parentNode.insertBefore(m2,box)}
+}
+function homeHook(){
+ if(cur.view!=='home')return;
+ featured();
+ var i=$('s-city34');if(i&&!i._f67){i._f67=1;i.addEventListener('input',filterCities)}
+ var c=document.querySelector('#view .cta2');if(c){c.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}window.toFeat14()}}
+ filterCities();
+}
+
+/* ---------- generic fixes ---------- */
+var BACKV={city:1,map:1,favs:1,msgs:1,bookings:1,notifs:1,help:1,privacy:1,log:1,live:1,report5:1};
+function backBtn(){
+ var v=$('view');if(!v||!BACKV[cur.view])return;
+ if(v.querySelector('.bkw67,.back,.tb15 button,.bar53'))return;
+ var w=document.createElement('div');w.className='bkw67';
+ var rtl=getComputedStyle(document.body).direction==='rtl';
+ w.innerHTML='<button class="bk67" type="button" onclick="goBack()" aria-label="'+tr('\u0631\u062C\u0648\u0639','Retour','Back')+'" title="'+tr('\u0631\u062C\u0648\u0639','Retour','Back')+'">'+(rtl?'\u2192':'\u2190')+'</button>';
+ v.insertBefore(w,v.firstChild)}
+function tips(){
+ var f=tr('\u0623\u0636\u0641 \u0625\u0644\u0649 \u0627\u0644\u0645\u0641\u0636\u0644\u0629','Ajouter aux favoris','Add to favorites'),s=tr('\u0645\u0634\u0627\u0631\u0643\u0629','Partager','Share');
+ var bs=document.querySelectorAll('#view button,#view .mch');
+ for(var i=0;i<bs.length;i++){var b=bs[i],oc=b.getAttribute('onclick')||'',txt=(b.innerText||'').replace(/\s/g,'');
+  if(/toggleFav/.test(oc)||b.classList.contains('mch')){if(b.getAttribute('title')!==f){b.setAttribute('title',f);b.setAttribute('aria-label',f)}}
+  else if(/shareHost|shareStay|share/i.test(oc)&&txt.length<2){if(b.getAttribute('title')!==s){b.setAttribute('title',s);b.setAttribute('aria-label',s)}}
+  else if(b.getAttribute('aria-label')==='share'||b.getAttribute('aria-label')==='favorite'){var x=b.getAttribute('aria-label')==='share'?s:f;b.setAttribute('title',x);b.setAttribute('aria-label',x)}}
+}
+function hostFix(){
+ var on=cur.view==='host';
+ document.body.className=document.body.className.replace(/\s*\bhv67\b/g,'')+(on?' hv67':'');
+ if(!on)return;
+ var v=$('view');
+ /* reviews empty state */
+ var ts=v.querySelectorAll('.sec-title');
+ for(var i=0;i<ts.length;i++){var nx=ts[i].nextElementSibling;
+  if(nx&&nx.classList.contains('panel')){var e=nx.querySelector('.empty');if(e&&/^[\s\u2014\-\u2013]*$/.test(e.textContent)){ts[i].textContent=tr('\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A','Avis','Reviews');e.className='rv67';e.removeAttribute('style');e.textContent=tr('\u0644\u0627 \u062A\u0648\u062C\u062F \u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0628\u0639\u062F','Pas encore d\u2019avis','No reviews yet')}}}
+ /* bigger, tighter location map */
+ var fr=v.querySelector('iframe.mapframe');
+ if(fr&&!fr._f67){fr._f67=1;var m=(fr.getAttribute('src')||'').match(/marker=([\d.\-]+),([\d.\-]+)/);
+  if(m){var la=parseFloat(m[1]),lo=parseFloat(m[2]),dx=0.012,dy=0.008;fr.setAttribute('src','https://www.openstreetmap.org/export/embed.html?bbox='+(lo-dx)+','+(la-dy)+','+(lo+dx)+','+(la+dy)+'&layer=mapnik&marker='+la+','+lo)}}
+}
+function mapFix(){
+ if(cur.view!=='map')return;
+ var m=window._m41,P=window._mp41;
+ if(m&&P&&!m._f67){var ks=Object.keys(P);
+  if(ks.length){m._f67=1;try{var pts=ks.map(function(k){return P[k].mk.getLatLng()});
+   if(pts.length===1)m.setView(pts[0],9);else m.fitBounds(pts,{padding:[50,50],maxZoom:9})}catch(e){}}}
+ var cs=document.querySelectorAll('.mc41');
+ for(var i=0;i<cs.length;i++){var c=cs[i];if(c._f67)continue;c._f67=1;
+  var mm=(c.getAttribute('onclick')||'').match(/'host',(\d+)/),h=null;
+  if(mm)(S.hosts||[]).forEach(function(x){if(String(x.id)===mm[1])h=x});
+  if(!h)continue;
+  var im=c.querySelector('.mci');if(im&&h.photos&&h.photos[0]){im.style.backgroundImage='url('+h.photos[0]+')';im.style.backgroundSize='cover';im.style.backgroundPosition='center';im.textContent=''}
+  var sb=c.querySelector('.mcs');if(sb&&!h.nrev){sb.textContent=cname(h.city)+' \u00B7 '+tr('\u062C\u062F\u064A\u062F','Nouveau','New')}}
+ var zb=document.querySelectorAll('#view button[onclick^="mp41z"]');
+ for(var z=0;z<zb.length;z++){var up=/\(1\)|\(\+1\)/.test(zb[z].getAttribute('onclick')||'');var lb=up?tr('\u062A\u0642\u0631\u064A\u0628','Zoom avant','Zoom in'):tr('\u062A\u0628\u0639\u064A\u062F','Zoom arri\u00e8re','Zoom out');zb[z].setAttribute('aria-label',lb);zb[z].setAttribute('title',lb)}
+}
+function cityFix(){
+ if(cur.view!=='city')return;
+ var c=window.CITY45;
+ if(c==='Oujda'&&!document.querySelector('.cr67')){var h=document.querySelector('#view .hero44');
+  if(h){var d=document.createElement('div');d.className='cr67';d.innerHTML='Photo: Iznassen, <a href="https://commons.wikimedia.org/wiki/File:Oujda._place_de_bab_al_gharbi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0';h.parentNode.insertBefore(d,h.nextSibling)}}
+}
+function lay(){
+ var n=$('nav');if(n){var h=n.offsetHeight+(parseInt(getComputedStyle(n).bottom,10)||0)+4;document.documentElement.style.setProperty('--nv67',h+'px')}
+ var st=document.querySelector('.sticky');
+ document.documentElement.style.setProperty('--pb67',((st?st.offsetHeight:0)+(n?n.offsetHeight:60)+40)+'px')}
+function post(){try{homeHook()}catch(e){}try{backBtn()}catch(e){}try{hostFix()}catch(e){}try{mapFix()}catch(e){}try{cityFix()}catch(e){}try{tips()}catch(e){}try{lay()}catch(e){}}
+var _r=window.render;
+window.render=function(){
+ if(cur.view==='results67'){
+  cur.view='home';var r;try{r=_r.apply(this,arguments)}finally{cur.view='results67'}
+  var v=$('view');if(v)v.innerHTML=viewResults();
+  try{renderNav()}catch(e){}
+  sync();post();return r}
+ var r2=_r.apply(this,arguments);sync();post();return r2};
+var mo;try{mo=new MutationObserver(function(){if(mo._t)return;mo._t=setTimeout(function(){mo._t=0;try{mapFix();tips()}catch(e){}},60)});mo.observe($('view'),{childList:true,subtree:true})}catch(e){}
+/* boot: show the nav only once the real one is drawn */
+function ready(){document.documentElement.className=document.documentElement.className.replace(/\s*\bbp67\b/g,'');lay()}
+setTimeout(function(){try{render()}catch(e){}ready()},0);
+window.addEventListener('load',function(){setTimeout(ready,300)});
+setTimeout(ready,4000);
+/* deep link */
+setTimeout(function(){var h=H0;if(h.length>2&&!recHash()&&h!=='#/'){var tries=0,iv=setInterval(function(){tries++;if((window.S&&S.lastLoad13)||tries>20){clearInterval(iv);if(h.indexOf('#/stay/')===0||h.indexOf('#/city/')===0||true){openRoute(h)}}},300)}},400);
+})();
+</script>
 </body>
 
 </html>
