@@ -137,7 +137,8 @@ function cleanup(notify){
  ended=true;if(notify)sigSend({t:'bye'});
  if(tmI){clearInterval(tmI);tmI=null}if(ringT){clearTimeout(ringT);ringT=null}if(noansT){clearTimeout(noansT);noansT=null}
  if(pollT){clearTimeout(pollT);pollT=null}
- try{fetch(REST+'?room=eq.'+room,{method:'DELETE',headers:HDR,keepalive:true})}catch(e){}
+ if(notify){setTimeout(function(){try{fetch(REST+'?room=eq.'+room,{method:'DELETE',headers:HDR})}catch(e){}},3500)}
+ else{try{fetch(REST+'?room=eq.'+room,{method:'DELETE',headers:HDR,keepalive:true})}catch(e){}}
  try{if(pc)pc.close()}catch(e){}pc=null;
  try{if(localStream)localStream.getTracks().forEach(function(t){t.stop()})}catch(e){}
  $('mute').classList.add('hid');$('cam').classList.add('hid');$('end').classList.add('hid');
